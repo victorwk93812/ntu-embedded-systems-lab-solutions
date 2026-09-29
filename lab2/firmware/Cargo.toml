@@ -1,0 +1,40 @@
+[package]
+name = "lab2-firmware"
+version = "0.1.0"
+edition = "2024"
+
+# Board: B-L475E-IOT01A Discovery kit (STM32L475VGT6, Cortex-M4F).
+# Wi-Fi credentials are read at *build* time from the environment:
+#   WIFI_SSID, WIFI_PASSWORD, WIFI_SECURITY (default 3 = WPA2), LAB2_PORT (default 5000).
+# Without WIFI_SSID the firmware runs in diagnostic mode (sensor + Wi-Fi scan only).
+
+[[bin]]
+name = "lab2-firmware"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+embassy-stm32 = { version = "0.6.0", features = ["defmt", "stm32l475vg", "memory-x", "time-driver-any", "exti"] }
+embassy-executor = { version = "0.10.0", features = ["platform-cortex-m", "executor-thread", "defmt"] }
+embassy-time = { version = "0.5.1", features = ["defmt", "tick-hz-32_768"] }
+embassy-sync = { version = "0.8.0", features = ["defmt"] }
+embassy-futures = "0.1.2"
+cortex-m = { version = "0.7.9", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.6"
+defmt = "1.1"
+defmt-rtt = "1.3"
+panic-probe = { version = "1.0", features = ["print-defmt"] }
+# Our drivers are written against the chip-independent embedded-hal traits,
+# the same versions embassy-stm32 0.6 implements.
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+heapless = "0.9"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+debug = 2          # keep symbols: defmt and probe-rs need them, they are not flashed
+lto = "fat"
+opt-level = "s"

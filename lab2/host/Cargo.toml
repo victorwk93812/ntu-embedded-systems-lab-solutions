@@ -1,0 +1,11 @@
+[package]
+name = "lab2-host"
+version = "0.1.0"
+edition = "2024"
+default-run = "lab2-host"
+
+[dependencies]
+eframe = "0.36.2"
+egui_plot = "0.37.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
