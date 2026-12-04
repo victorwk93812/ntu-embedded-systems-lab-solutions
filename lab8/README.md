@@ -156,7 +156,8 @@ through the same `dsp` crate as the firmware.
 | Six-FFT frame (all spectra for one window) | 3.78 ms in the worst case, once every 1.28 s |
 | Sensor tick, worst lateness per 10 s | **6–7 µs**, including the windows with a Wi-Fi scan (a long blocking SPI exchange in the network task) |
 
-**Not yet tested:** the end-to-end Wi-Fi run and the GUI display with real data.
+**End to end:** the Wi-Fi run with the GUI showing real data was done later and
+worked. No figures from that run are recorded here.
 
 ### A pitfall this lab ran into: logging can defeat priorities
 

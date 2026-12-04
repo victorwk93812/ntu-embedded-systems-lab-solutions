@@ -139,6 +139,7 @@ Measured on the board, without a logic analyzer:
 | DMA buffer contents | smooth waveform around a DC offset, so real audio |
 | Pin output registers (PD14, PB0) | changing while running |
 
-**Not yet measured:** the pin signals with a logic analyzer. The table in
-[What to expect on the analyzer](#what-to-expect-on-the-analyzer) is calculated, not
-observed.
+**Logic analyzer:** the pin signals were later measured with a logic analyzer and the
+measurement worked. The readings are not recorded here, so the table in
+[What to expect on the analyzer](#what-to-expect-on-the-analyzer) still holds the
+calculated values.
