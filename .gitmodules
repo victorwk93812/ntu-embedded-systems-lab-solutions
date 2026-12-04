@@ -1,0 +1,3 @@
+[submodule "lab7/b-l475e-iot01a-audio-mbed"]
+	path = lab7/b-l475e-iot01a-audio-mbed
+	url = https://github.com/janjongboom/b-l475e-iot01a-audio-mbed
