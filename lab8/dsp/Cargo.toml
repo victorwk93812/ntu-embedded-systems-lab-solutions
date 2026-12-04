@@ -1,0 +1,14 @@
+[package]
+name = "lab8-dsp"
+version = "0.1.0"
+edition = "2024"
+
+# Signal processing shared by the firmware (no_std, Cortex-M4F) and the host's
+# mock_board: a per-axis IIR low-pass and a windowed amplitude spectrum.
+# `cargo test` here runs the unit tests on the PC.
+
+[dependencies]
+biquad = "0.6"
+# Only the 256-point tables, to keep the firmware's flash use small.
+microfft = { version = "0.6", default-features = false, features = ["size-256"] }
+libm = "0.2"
