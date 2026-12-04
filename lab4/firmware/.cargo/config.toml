@@ -1,0 +1,14 @@
+[target.thumbv7em-none-eabihf]
+# `cargo run` = flash over the on-board ST-LINK, then stream defmt logs over RTT.
+runner = "probe-rs run --chip STM32L475VG"
+rustflags = [
+  "-C", "link-arg=--nmagic",
+  "-C", "link-arg=-Tlink.x",   # cortex-m-rt linker script; memory.x comes from embassy-stm32's memory-x feature
+  "-C", "link-arg=-Tdefmt.x",  # defmt symbol table
+]
+
+[build]
+target = "thumbv7em-none-eabihf"
+
+[env]
+DEFMT_LOG = "info"
